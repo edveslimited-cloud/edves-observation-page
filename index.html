@@ -37,7 +37,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .hero{padding:40px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1200px}
 h1{font-size:clamp(36px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
-.lead{margin:22px 0 32px;font-size:19px;color:var(--mute);max-width:46ch}
+.lead{margin:22px 0 32px;font-size:19px;color:var(--mute);max-width:48ch}
 .hero-note{margin-top:14px;font-size:14px;color:var(--mute);max-width:46ch}
 .hero h1{color:#fff}
 .hero .b{color:#9fd0f5}
@@ -63,15 +63,6 @@ h1{font-size:clamp(36px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;font-
 .obs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .obs .tag{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px}
 .obs .tag i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:dot 1.4s ease-in-out infinite}
-
-/* Action row under the hub list */
-.fbrow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 10px;margin-top:32px;max-width:480px}
-.fi{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#cfe6f8;text-align:center}
-.fb{width:64px;height:64px;border-radius:50%;background:var(--tint);display:grid;place-items:center;animation:float 4.5s ease-in-out infinite}
-.fi:nth-child(2) .fb{animation-delay:.5s;animation-duration:4s}
-.fi:nth-child(3) .fb{animation-delay:1s;animation-duration:4.8s}
-.fi:nth-child(4) .fb{animation-delay:1.5s;animation-duration:4.2s}
-.fi:nth-child(5) .fb{animation-delay:.8s;animation-duration:4.6s}
 @keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* Stats under the hero button */
@@ -130,11 +121,6 @@ h1 .w:nth-child(6){animation-delay:.75s}
 .fl3{top:6px;right:2%;animation-delay:.4s}
 .fl4{top:92px;right:9%;animation-delay:1.2s;display:none}
 
-/* Pedagogy Hub list */
-.hub-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.hub-list li{position:relative;padding-left:34px;font-size:18px;line-height:1.5;color:var(--ink)}
-.hub-list li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:#4aa3e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
-
 /* Sections */
 section{padding:84px 0}
 .tint{background:var(--bg2)}
@@ -146,6 +132,36 @@ h2.t{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.15;mar
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .two p{color:var(--mute);font-size:18px;max-width:44ch}
 .two p + p{margin-top:14px}
+
+/* Roles section (sits right after the hero stats), with larger images */
+.roles{padding-top:72px;border-top:1px solid rgba(255,255,255,.12)}
+.roles .wrap{max-width:1240px}
+.roles .cols{gap:32px}
+.roles .ph{aspect-ratio:1/1;border-radius:16px;margin-bottom:22px}
+.roles .ph svg{width:72px;height:72px}
+.roles h3{font-size:21px}
+
+/* Platform section (replaces the Pedagogy Hub section) */
+.platform .wrap.two{align-items:center}
+.platform .intro{margin-top:-24px}
+.platform .ph{aspect-ratio:4/5;border-radius:16px;margin:0}
+.platform .ph svg{width:72px;height:72px}
+.feats{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:26px}
+.feats li{display:flex;gap:18px;align-items:flex-start}
+.feats .fx{width:52px;height:52px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none;animation:float 4.6s ease-in-out infinite}
+.feats li:nth-child(2) .fx{animation-delay:.5s;animation-duration:4.2s}
+.feats li:nth-child(3) .fx{animation-delay:1s;animation-duration:4.8s}
+.feats li:nth-child(4) .fx{animation-delay:1.5s;animation-duration:4.4s}
+.feats h3{font-size:19px;margin-bottom:4px}
+.two .feats p{font-size:16px;max-width:52ch}
+.feats .more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:600;font-size:15px;color:#9fd0f5;text-decoration:none;transition:color .2s,gap .2s}
+.feats .more:hover{color:#fff;gap:10px}
+.feats .more:focus-visible{outline:3px solid #7fb6e0;outline-offset:3px;border-radius:4px}
+.js .feats li{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .feats.in li{opacity:1;transform:none}
+.js .feats.in li:nth-child(2){transition-delay:.2s}
+.js .feats.in li:nth-child(3){transition-delay:.4s}
+.js .feats.in li:nth-child(4){transition-delay:.6s}
 
 /* Pain points, how it works, FAQ */
 .pain h2.t{max-width:none;white-space:nowrap;font-size:min(40px,4.3vw)}
@@ -203,7 +219,6 @@ h2.t.one{max-width:none;white-space:nowrap;font-size:min(40px,4.3vw)}
 .js .steps.in li:nth-child(1)::before{transition-delay:.5s}
 .js .steps.in li:nth-child(2)::before{transition-delay:1.1s}
 .js .steps.in li:nth-child(3)::before{transition-delay:1.7s}
-/* Soft ring pulse on each step number, once, in sequence */
 .js .steps.in li::after{content:"";position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;animation:stepPulse 2.2s ease-out forwards}
 .js .steps.in li:nth-child(1)::after{animation-delay:.9s}
 .js .steps.in li:nth-child(2)::after{animation-delay:1.5s}
@@ -224,13 +239,13 @@ h2.t.one{max-width:none;white-space:nowrap;font-size:min(40px,4.3vw)}
 .fh2{top:126px;right:14%;width:46px;height:46px;animation-delay:.8s;animation-duration:5s}
 .fh3{bottom:22px;left:6%;animation-delay:1.3s;animation-duration:4.3s}
 @media(max-width:980px){.fico{display:none}}
+
 /* Feature rows with a screenshot slot */
 .feat h2.t{margin:0 0 20px}
 .flip>:first-child{order:2}
 .proc{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:16px;counter-reset:p;position:relative}
 .proc li{position:relative;padding-left:44px;font-size:18px;line-height:1.5;counter-increment:p}
 .proc li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--blue);font-weight:700;font-size:15px;display:grid;place-items:center}
-/* Four-step animation: line draws down, steps slide in one by one */
 .proc::before{content:"";position:absolute;left:14px;top:15px;bottom:15px;width:2px;background:rgba(255,255,255,.3);transform:scaleY(0);transform-origin:top}
 .js .proc li{opacity:0;transform:translateX(-14px);transition:opacity .6s ease,transform .6s ease}
 .js .proc li::before{transform:scale(.7);transition:transform .5s ease}
@@ -276,13 +291,11 @@ h2.t.one{max-width:none;white-space:nowrap;font-size:min(40px,4.3vw)}
 .js .qs.in li:nth-child(4)::before{transition-delay:.9s}
 .qs h3{font-size:19px;margin-bottom:6px;color:#9fd0f5}
 .qs p{color:var(--mute);font-size:16px}
-/* Slow light sweep down each bar */
 .qs li::before{background:linear-gradient(#4aa3e0 0 40%,#9fd0f5 50%,#4aa3e0 60% 100%);background-size:100% 250%;animation:barSweep 4s ease-in-out infinite}
 .qs li:nth-child(2)::before{animation-delay:.6s}
 .qs li:nth-child(3)::before{animation-delay:1.2s}
 .qs li:nth-child(4)::before{animation-delay:1.8s}
 @keyframes barSweep{0%{background-position:0 0}100%{background-position:0 100%}}
-/* Arrow that travels item to item, and nudges on hover */
 .qs h3{display:flex;align-items:center;gap:6px}
 .qs .arr{display:inline-flex;color:#9fd0f5;opacity:.3;transform:translateX(-6px);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 .qs .arr svg{width:20px;height:20px}
@@ -349,12 +362,12 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
  .chips{justify-content:flex-start}
  .obs{width:100%;margin-left:0}
  .stats{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+ .roles .ph,.platform .ph{aspect-ratio:4/3}
 }
 @media(max-width:560px){
  .tel .tx{display:none}
  .nav{gap:12px}
  .logo img{height:40px}
- .fbrow{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
@@ -369,6 +382,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
  .js .steps li::before{background:var(--white);color:var(--blue);transform:none}
  .js .qs li{opacity:1;transform:none}.js .qs li::before{transform:scaleY(1)}
  .js .proc li,.js .proc-end{opacity:1;transform:none}.proc::before{transform:scaleY(1)}.js .proc li::before{transform:none}
+ .js .feats li{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -392,7 +406,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
  <div class="wrap">
   <div>
    <h1><span class="w">Every</span> <span class="w b">classroom</span> <span class="w">observed</span> <span class="w">by</span> <span class="w">the</span> <span class="w b u">same standard.</span></h1>
-   <p class="lead">Instructional coaches score the lesson on your own rubric and learning standards. Teachers get feedback before the next class, not next week.</p>
+   <p class="lead">EDVES is the simplest, most flexible walkthrough, coaching and feedback platform for K-12 leaders, built to help teachers measurably strengthen their instruction and lift student test scores.</p>
 
    <div class="vid">
     <button class="vbtn" type="button" data-video="edves-demo.mp4" aria-label="Play the EDVES Classroom Observation demo">
@@ -458,6 +472,18 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
   </div>
  </div>
 </div>
+
+<!-- Moved up: sits directly after the stats, with larger images -->
+<section class="roles">
+ <div class="wrap">
+  <h2 class="t">Fair feedback, delivered fast.</h2>
+  <div class="cols">
+   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg><img src="images/principal.jpg" alt="A school principal reviewing observation feedback" loading="lazy" onerror="this.remove()"></figure><h3>Principals and Assistant Principals</h3><p>See every classroom through the same lens. One rubric across your whole campus means feedback does not depend on who walked in. Real-time dashboards show how many observations are done, who is observing, and who is next, so you can lead with confidence and keep your team accountable.</p></div>
+   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><img src="images/observer.jpg" alt="An instructional coach scoring a lesson on a tablet" loading="lazy" onerror="this.remove()"></figure><h3>Instructional coaches</h3><p>Spend your time in the classroom, not on forms. Score against your campus rubric and learning standards, and add your own comments any time.</p></div>
+   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><img src="images/teacher.jpg" alt="A teacher at the board with students" loading="lazy" onerror="this.remove()"></figure><h3>Teachers</h3><p>Feedback that feels like support, with clear steps for the next lesson.</p></div>
+  </div>
+ </div>
+</section>
 
 <section class="tint pain">
  <div class="fico fp1" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="fico fp2" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2.5 6a3 3 0 005 0zM20 7l-2.5 6a3 3 0 005 0z"/></svg></div><div class="fico fp3" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="fico fp4" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></div>
@@ -558,40 +584,46 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
  </div>
 </div>
 
-
-<section class="tint">
- <div class="wrap">
-  <h2 class="t">Fair feedback, delivered fast.</h2>
-  <div class="cols">
-   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg><img src="images/principal.jpg" alt="A school principal reviewing observation feedback" loading="lazy" onerror="this.remove()"></figure><h3>Principals and Assistant Principals</h3><p>See every classroom through the same lens. One rubric across your whole campus means feedback does not depend on who walked in. Real-time dashboards show how many observations are done, who is observing, and who is next, so you can lead with confidence and keep your team accountable.</p></div>
-   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><img src="images/observer.jpg" alt="An instructional coach scoring a lesson on a tablet" loading="lazy" onerror="this.remove()"></figure><h3>Instructional coaches</h3><p>Spend your time in the classroom, not on forms. Score against your campus rubric and learning standards, and add your own comments any time.</p></div>
-   <div class="rise"><figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><img src="images/teacher.jpg" alt="A teacher at the board with students" loading="lazy" onerror="this.remove()"></figure><h3>Teachers</h3><p>Feedback that feels like support, with clear steps for the next lesson.</p></div>
-  </div>
- </div>
-</section>
-
-<section>
+<!-- Replaces the Pedagogy Hub section; same image kept -->
+<section class="platform">
  <div class="wrap two">
   <div>
-   <h2 class="t" style="margin:0 0 24px">Feedback is only half the job. <span class="b">Then what?</span></h2>
-   <ul class="hub-list">
-    <li><strong>Real-time adaptation</strong> of lesson flow and difficulty</li>
-    <li><strong>Auto-mapping</strong> to Common Core, NGSS and state standards</li>
-    <li><strong>Equity-aware</strong> support for subgroup-targeted interventions</li>
+   <h2 class="t">Instructional support that's easy to learn and <span class="b">built around your framework.</span></h2>
+   <p class="intro">Your team can be up and running with EDVES in minutes, and every part of the platform adapts to your organization's instructional framework, so you can:</p>
+   <ul class="feats">
+    <li>
+     <div class="fx" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="9" width="5" height="10" rx="1.2"/></svg></div>
+     <div>
+      <h3>Run walkthroughs on any device</h3>
+      <p>Capture feedback in the moment, quickly and easily, from a phone, tablet or laptop.</p>
+      <a class="more" href="https://www.edves.us/pilotoverview/" target="_blank" rel="noopener">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     </div>
+    </li>
+    <li>
+     <div class="fx" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
+     <div>
+      <h3>Record, upload and store video</h3>
+      <p>Help teachers look back on their own lessons and sharpen their practice through video.</p>
+     </div>
+    </li>
+    <li>
+     <div class="fx" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+     <div>
+      <h3>Share feedback instantly</h3>
+      <p>Send teachers high-quality feedback in a single click. No more drafting emails or scanning paper forms.</p>
+     </div>
+    </li>
+    <li>
+     <div class="fx" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+     <div>
+      <h3>Spot school-wide trends</h3>
+      <p>EDVES turns your data into live visuals, so the trends that matter most stand out and data-driven instructional leadership becomes simpler than ever.</p>
+     </div>
+    </li>
    </ul>
-   <div class="fbrow">
-    <div class="fi"><div class="fb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>Observe</div>
-    <div class="fi"><div class="fb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>Take action</div>
-    <div class="fi"><div class="fb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>Adapt</div>
-    <div class="fi"><div class="fb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Improve</div>
-    <div class="fi"><div class="fb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></div>Outcomes</div>
-   </div>
-   <a class="btn inv lg" style="margin-top:32px" href="https://www.edves.us/pilotoverview/" target="_blank" rel="noopener">See the EDVES Pedagogy Hub</a>
   </div>
   <div>
    <figure class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><img src="images/pedagogy.jpg" alt="A teacher planning a lesson with a colleague" loading="lazy" onerror="this.remove()"></figure>
-   <p>The EDVES Pedagogy Hub is a newly refined instructional guide that helps teachers deliver lessons to students at every level of ability and learning need.</p>
-   <p>Once their feedback arrives, teachers can choose from a growing library of teaching patterns built into the platform.</p>
   </div>
  </div>
 </section>
@@ -609,8 +641,8 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
     <p>Straight away, while the lesson is still fresh, so they can use it in their next class.</p>
    </details>
    <details>
-    <summary>What happens after the feedback?</summary>
-    <p>Teachers can choose from a growing library of teaching patterns in the EDVES Pedagogy Hub.</p>
+    <summary>Can we record the lesson during an observation?</summary>
+    <p>Yes. When you start an observation you can choose to record audio or video. EDVES stores the recording so teachers can look back at the lesson and reflect on their own practice.</p>
    </details>
   </div>
  </div>
@@ -635,8 +667,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(i*120)+'ms';io.observe(el)});
 
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.05});
-document.querySelectorAll('.reveal,.note,.steps,.pain-list,.qs,.proc').forEach(el=>rv.observe(el));
-setTimeout(()=>document.querySelectorAll('.reveal,.note,.steps,.pain-list,.qs,.proc').forEach(el=>el.classList.add('in')),3000);
+const revealSel='.reveal,.note,.steps,.pain-list,.qs,.proc,.feats';
+document.querySelectorAll(revealSel).forEach(el=>rv.observe(el));
+setTimeout(()=>document.querySelectorAll(revealSel).forEach(el=>el.classList.add('in')),3000);
 
 /* Count-up for the stats (final numbers are already in the HTML, so nothing breaks if this fails) */
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -670,7 +703,6 @@ document.querySelectorAll('.vbtn').forEach(b=>b.addEventListener('click',()=>{
  v.poster='images/videoposter.png';
  b.parentElement.appendChild(v);b.remove();
 }));
-
 </script>
 </body>
 </html>
